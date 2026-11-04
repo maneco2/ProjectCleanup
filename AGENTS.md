@@ -33,8 +33,11 @@ When installed, all commands work independently of the active project:
 - `/chat-cleanup refresh` updates only the managed block in this handoff.
 - `/chat-cleanup now` refreshes when needed, creates the next chat with the
   same title using GPT-6 Luna at maximum reasoning, then appends ` OLD` to the
-  previous chat's title. It uses the same project for registered roots or a
-  projectless chat with the absolute root in the prompt for unregistered roots.
+  previous chat's title. It matches the active root against `list_projects`;
+  when omitted there, it may reuse the calling chat's `projectId` only if
+  `list_threads` confirms that its `cwd` is the exact active root. It uses a
+  projectless chat only when no exact project association exists, and verifies
+  the new chat's `cwd` and project association before renaming the old chat.
 
 `refresh` preserves every byte outside the two markers. `now` removes one
 existing trailing ` OLD` before reusing a title, never uses `fork_thread` as a
@@ -86,8 +89,10 @@ uses the 12-entry catalog in
 translations. The latest source is also installed manually in the personal
 cache under `0.4.0+codex.20260824125942` because the `codex plugin add` CLI was
 blocked by Windows with “Access denied”. A fresh Codex chat is required to
-load the updated cache. The `now` skill now supports an unregistered local root
-through the host's projectless target and never selects another root.
+load the updated cache. The `now` skill matches the active root using `list_projects`, or the calling
+chat's `projectId` when `list_threads` confirms the same exact `cwd`; it falls
+back to projectless only when no exact association exists and verifies the new
+chat's root before renaming the old one.
 
 The README is Markdown-only and contains the modern command table, workflow,
 safety rules, development notes, and the cropped native-window image at

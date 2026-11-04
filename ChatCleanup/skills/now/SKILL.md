@@ -29,19 +29,26 @@ Run these actions in order:
 6. Prepare the new-thread init prompt from the resulting handoff. Include the
    active project root, `AGENTS.md`, the project boundary, and concise rules.
 7. If the host exposes `create_thread`, create a new chat using `baseTitle` as
-   its title, model `gpt-6-luna`, and reasoning effort `max`. Prefer the same
-   project target when the active root is registered. If the active root is
-   local but not registered, use the host's projectless target with a
-   directory name derived from the active root and keep the absolute root in
-   the init prompt. Never select another project's ID or use `fork_thread` as
-   a fallback. If the model choice is unavailable, stop instead of silently
-   choosing another model.
+   its title, model `gpt-6-luna`, and reasoning effort `max`. Call
+   `list_projects` and match the active root to a project by its normalized
+   absolute path. If that list omits the root, inspect the calling chat with
+   `list_threads`; reuse its non-null `projectId` only when that entry's `cwd`
+   resolves to the exact active root. Never use an ID belonging to another
+   root. Use the projectless target only when neither source confirms an exact
+   project association; derive its directory name from the root and keep the
+   absolute root in the init prompt. Do not use `fork_thread` as a fallback.
+   If the model choice is unavailable, stop instead of silently choosing
+   another model.
 8. Continue only after `create_thread` returns a fresh `threadId`. A pending
    `clientThreadId` is not a completed creation: leave the old title unchanged
-   and report that creation is still pending. Use `set_thread_title` with the
-   new `threadId` to apply `baseTitle` exactly, since the creation title may
-   be normalized. If creation or title assignment fails, do not rename the
-   old chat; report the specific incomplete step.
+   and report that creation is still pending. Verify the new chat with
+   `read_thread` or `list_threads`: its `cwd` must resolve to the active root,
+   and, for a project target, its `projectId` must equal the selected ID. If
+   either check fails, do not claim success or rename the old chat. Use
+   `set_thread_title` with the new `threadId` to apply `baseTitle` exactly,
+   since the creation title may be normalized. If creation, verification, or
+   title assignment fails, do not rename the old chat; report the specific
+   incomplete step.
 9. After the new chat exists with `baseTitle`, use `set_thread_title` on the
    calling chat (omit `threadId`, which targets the calling chat) to rename it
    to `${baseTitle} OLD`. Confirm the rename and, when available, verify both

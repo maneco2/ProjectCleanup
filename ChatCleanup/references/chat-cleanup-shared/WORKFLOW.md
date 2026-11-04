@@ -44,16 +44,22 @@ stale, validates the result, prepares the next-thread `/init` prompt, and uses
 `create_thread` when that host capability is exposed. Capture the exact title
 of the calling chat first. Remove one trailing ` OLD` suffix (case-insensitive)
 to obtain the base title, preserving all other characters. Create the new chat
-with that title, model `gpt-6-luna`, and reasoning effort `max`. Prefer the same
-project target for registered roots. For an active local root that is not
-registered, use the host's projectless target with a directory name derived
-from the root and keep the absolute root in the prompt; never choose another
-project's ID. After a fresh `threadId` is returned, set the new chat's title to
-the base title, then rename the calling chat to `<base title> OLD`. If creation
-or new-title assignment fails or remains pending, leave the old title intact
-and report the incomplete step. If title or thread tools are unavailable, show
-the prompt, base title, and model for manual use; do not rename the old chat.
-Do not use `fork_thread` as a fallback or archive the old chat automatically.
+with that title, model `gpt-6-luna`, and reasoning effort `max`. Call
+`list_projects` and match the active root by normalized absolute path. If the
+list omits it, inspect the calling chat with `list_threads`; reuse its
+non-null `projectId` only when that entry's `cwd` resolves to the exact active
+root. Never choose an ID belonging to another root. Use the projectless target
+only when neither source confirms an exact project association, and include
+the absolute root in its prompt. Do not use `fork_thread` as a fallback.
+After a fresh `threadId` is returned, verify with `read_thread` or
+`list_threads` that its `cwd` resolves to the active root and, for a project
+target, that its `projectId` matches. On mismatch, do not claim success or
+rename the old chat. Then set the new chat's title to the base title, and
+rename the calling chat to <base title> OLD. If creation, verification, or
+new-title assignment fails or remains pending, leave the old title intact and
+report the incomplete step. If title or thread tools are unavailable, show the
+prompt, base title, and model for manual use; do not rename the old chat.
+Do not archive the old chat automatically.
 
 ## Handoff format
 
