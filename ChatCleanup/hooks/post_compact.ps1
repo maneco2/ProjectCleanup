@@ -197,9 +197,9 @@ try {
     $count++
     $milestone = if ($count -ge 10) { 10 } elseif ($count -ge 5) { 5 } elseif ($count -ge 3) { 3 } else { 0 }
     $message = switch ($milestone) {
-        3 { 'ChatCleanup: 3 compactacoes automaticas. Considere /chat-cleanup refresh.' }
-        5 { 'ChatCleanup: 5 compactacoes automaticas. Rode /chat-cleanup refresh.' }
-        10 { "ChatCleanup: $count compactacoes automaticas. Rode /chat-cleanup now." }
+        3 { 'ChatCleanup: 3 compactacoes automaticas. Considere $chat-cleanup:refresh.' }
+        5 { 'ChatCleanup: 5 compactacoes automaticas. Rode $chat-cleanup:refresh.' }
+        10 { "ChatCleanup: $count compactacoes automaticas. Rode `$chat-cleanup:now." }
         default { $null }
     }
     if ($testEveryCompaction) { $message = "ChatCleanup TEST: automatic compaction #$count detected." }

@@ -9,7 +9,7 @@ Use Portuguese for the response and keep the active project root as the
 current workspace root supplied by the host. This command is global and must
 never mix another project or chat.
 
-When the user sends `/chat-cleanup refresh`:
+When this skill is invoked, including a request written as `/chat-cleanup refresh`:
 
 1. Confirm the absolute active project root.
 2. Read the current project files needed to understand its scope and state.
@@ -26,8 +26,8 @@ When the user sends `/chat-cleanup refresh`:
    or old chat transcripts. Keep the managed block between 800 and 3000 words
    when the project needs a full handoff.
 6. Validate the complete resulting file with
-   `ChatCleanup/references/chat-cleanup-shared/scripts/validate_agent_md.py`
-   when that validator is available.
+   `../../references/chat-cleanup-shared/scripts/validate_agent_md.py`, resolved
+   relative to this `SKILL.md`, when that validator is available.
 7. Write the refreshed block immediately to `<active root>/AGENTS.md`,
    preserving every byte outside the managed markers. Use an atomic write when
    possible. Create the file only when it is missing.

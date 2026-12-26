@@ -8,7 +8,7 @@ description: Draft the active project's handoff in chat without writing files.
 Use Portuguese and inspect only the active project and current chat. Confirm
 the active root before reporting the preview.
 
-When the user sends `/chat-cleanup preview`:
+When this skill is invoked, including a request written as `/chat-cleanup preview`:
 
 - read the current project and `AGENTS.md` when it exists;
 - generate a current marked ChatCleanup handoff in the response;

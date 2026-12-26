@@ -17,38 +17,27 @@ automática atinge um marco importante.
 O projeto é deliberadamente pequeno: não há MCP, servidor local, Home embutido,
 serviço remoto ou dependência externa de runtime.
 
-## Visão rápida
+## Como usar
 
-```text
-chat longo
-    │
-    ├── check / preview / status  →  consultar sem escrever
-    │
-    ├── refresh                   →  atualizar o handoff atual
-    │
-    └── now                       →  preparar o /init e continuar limpo
-```
-
-## Comandos globais
-
-Instale o plugin uma vez e use os mesmos comandos em qualquer projeto ativo:
+No campo de mensagem do Codex, digite `$clean`, selecione uma das seis
+skills do ChatCleanup e envie.
 
 | Comando | O que faz | Escreve arquivos? |
 | --- | --- | :---: |
-| `/chat-cleanup` | Abre o fluxo guiado e a janela local de comandos quando disponível. | Não |
-| `/chat-cleanup check` | Classifica a pressão e a saúde do chat atual. | Não |
-| `/chat-cleanup preview` | Monta um handoff proposto apenas na conversa. | Não |
-| `/chat-cleanup status` | Verifica presença, tamanho, marcadores e frescor do `AGENTS.md`. | Não |
-| `/chat-cleanup refresh` | Atualiza diretamente o bloco gerenciado do `AGENTS.md` ativo. | Sim |
-| `/chat-cleanup now` | Atualiza o handoff, cria o novo chat com o mesmo nome e GPT-6 Luna no esforço máximo, e renomeia o anterior com `OLD`. | Pode |
+| `$chat-cleanup:guided` | Abre o fluxo guiado e a janela local de comandos quando disponível. | Não |
+| `$chat-cleanup:check` | Classifica a pressão e a saúde do chat atual. | Não |
+| `$chat-cleanup:preview` | Monta um handoff proposto apenas na conversa. | Não |
+| `$chat-cleanup:status` | Verifica presença, tamanho, marcadores e frescor do `AGENTS.md`. | Não |
+| `$chat-cleanup:refresh` | Atualiza diretamente o bloco gerenciado do `AGENTS.md` ativo. | Sim |
+| `$chat-cleanup:now` | Atualiza o handoff, cria o novo chat com o mesmo nome e GPT-6.2 Sol no esforço alto, e renomeia o anterior com `OLD`. | Pode |
 
 Fluxo recomendado:
 
 ```text
-/chat-cleanup check
-/chat-cleanup preview
-/chat-cleanup refresh
-/chat-cleanup now
+$chat-cleanup:check
+$chat-cleanup:preview
+$chat-cleanup:refresh
+$chat-cleanup:now
 ```
 
 Os botões da janela apenas copiam os comandos. Você cola e envia no chat
@@ -71,9 +60,9 @@ Depois de uma compactação automática, o hook pode abrir a janela
 | Marco | Nível | Próxima ação sugerida |
 | ---: | --- | --- |
 | 0–2 | `LIGHT` | Continuar normalmente. |
-| 3–4 | `LIGHT` | Considerar `/chat-cleanup refresh`. |
+| 3–4 | `LIGHT` | Considerar `$chat-cleanup:refresh`. |
 | 5–9 | `MEDIUM` | Atualizar o handoff antes de continuar muito. |
-| 10+ | `HEAVY` | Usar `/chat-cleanup now`. |
+| 10+ | `HEAVY` | Usar `$chat-cleanup:now`. |
 
 Se a janela não puder ser aberta, o hook continua silenciosamente ou mostra
 uma mensagem curta de fallback no chat. Um checkpoint nunca interrompe o
@@ -113,7 +102,7 @@ A janela nativa possui catálogos locais para:
 | Русский | `ru` | Russo |
 | العربية | `ar` | Árabe |
 
-Os comandos slash permanecem globais e iguais em todos os idiomas. Apenas a
+As menções das skills permanecem globais e iguais em todos os idiomas. Apenas a
 interface, descrições, níveis e mensagens da janela são traduzidos.
 
 No painel esquerdo, a janela também mostra o nome do chat e o projeto detectado.
@@ -123,17 +112,11 @@ também não tiver um título, o fallback usa um identificador curto do chat.
 
 ## Instalação e desenvolvimento
 
-O pacote distribuível é a pasta `ChatCleanup/` deste repositório. Depois de
-editar o plugin localmente, valide o pacote e atualize o cachebuster do
-manifesto:
-
-```powershell
-python C:\Users\manec\.codex\skills\.system\plugin-creator\scripts\validate_plugin.py ChatCleanup
-python C:\Users\manec\.codex\skills\.system\plugin-creator\scripts\update_plugin_cachebuster.py ChatCleanup
-```
-
-Depois, reinstale o plugin pelo marketplace local e abra um novo chat para
-carregar as skills atualizadas.
+O pacote distribuível é a pasta `ChatCleanup/` deste repositório. No marketplace
+pessoal, configure a entrada `chat-cleanup` com `source.path` relativo ao
+perfil do usuário, apontando para essa pasta. Instale o ChatCleanup pelo
+marketplace Personal ou use `codex plugin add chat-cleanup@personal` no CLI.
+Abra um novo chat para carregar a versão instalada.
 
 Validações úteis:
 
@@ -153,6 +136,7 @@ python ChatCleanup\references\chat-cleanup-shared\scripts\validate_agent_md.py A
     │   └── chatcleanup-checkpoint.png
     ├── .codex-plugin/plugin.json
     ├── hooks
+    │   ├── checkpoint-locales.json
     │   ├── hooks.json
     │   ├── post_compact.ps1
     │   ├── post_compact.py

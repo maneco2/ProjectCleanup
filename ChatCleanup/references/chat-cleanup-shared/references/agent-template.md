@@ -4,7 +4,7 @@
 
 ## Init
 
-Use this prompt only in the new thread created by `/chat-cleanup now`:
+Use this prompt only in the new thread created by `$chat-cleanup:now`:
 
 ```text
 /init

@@ -4,7 +4,7 @@
 
 ## Init
 
-Continue in `C:\Users\manec\Documents\Codex Skill`. This is the active root
+Continue in `C:\Users\manec\Documents\CHATGPT\ChatCleanup`. This is the active root
 for the local ChatCleanup plugin. Read this handoff before editing, confirm the
 root in the response, and keep this project and thread isolated from every
 other workspace.
@@ -26,13 +26,13 @@ modify project files by themselves.
 
 When installed, all commands work independently of the active project:
 
-- `/chat-cleanup` opens the guided chooser and may open the Windows UI.
-- `/chat-cleanup check` diagnoses the current chat without writing files.
-- `/chat-cleanup preview` drafts the handoff in chat only.
-- `/chat-cleanup status` reports `AGENTS.md` presence, size, age, and freshness.
-- `/chat-cleanup refresh` updates only the managed block in this handoff.
-- `/chat-cleanup now` refreshes when needed, creates the next chat with the
-  same title using GPT-6 Luna at maximum reasoning, then appends ` OLD` to the
+- `$chat-cleanup:guided` opens the guided chooser and may open the Windows UI.
+- `$chat-cleanup:check` diagnoses the current chat without writing files.
+- `$chat-cleanup:preview` drafts the handoff in chat only.
+- `$chat-cleanup:status` reports `AGENTS.md` presence, size, age, and freshness.
+- `$chat-cleanup:refresh` updates only the managed block in this handoff.
+- `$chat-cleanup:now` refreshes when needed, creates the next chat with the
+  same title using GPT-6.2 Sol at high reasoning, then appends ` OLD` to the
   previous chat's title. It matches the active root against `list_projects`;
   when omitted there, it may reuse the calling chat's `projectId` only if
   `list_threads` confirms that its `cwd` is the exact active root. It uses a
@@ -63,8 +63,8 @@ credentials.
 ## Current State
 
 `ChatCleanup/.codex-plugin/plugin.json` is version
-`0.4.0+codex.20260824125942`. It declares Skills and Hooks only, lists the six
-global command forms, and has no MCP server entry. The package contains 23
+`0.4.6`. It declares Skills and Hooks only, with six skills and three starter
+prompts. It has no MCP server entry. The package contains 23
 files, including `ChatCleanup/assets/chatcleanup-checkpoint.png`.
 
 `ChatCleanup/hooks/hooks.json` registers `PostCompact`. Windows uses
@@ -80,16 +80,16 @@ The Windows helper is `ChatCleanup/hooks/show_checkpoint.ps1`. It uses a fixed
 WinForms window, Codex-style knot icon, dark title bar, dark surfaces, a
 custom dark tab strip, visible tab borders, and outlined level rows for
 `LIGHT`, `MEDIUM`, and `HEAVY`. It shows the current chat name and project
-presence in the summary panel, recommended actions, and all six commands;
-buttons only copy commands. The hook reads title/name variants from the event
+presence in the summary panel and recommended actions. The Commands tab
+shows all six commands.
+Buttons only copy commands. The hook reads title/name variants from the event
 or the local `session_index.jsonl` entry for the `session_id`, then falls back
 to a short chat ID; an absent `cwd` is shown as no project detected. The helper
 uses the 12-entry catalog in
 `ChatCleanup/hooks/checkpoint-locales.json` and adaptive text sizing for long
-translations. The latest source is also installed manually in the personal
-cache under `0.4.0+codex.20260824125942` because the `codex plugin add` CLI was
-blocked by Windows with “Access denied”. A fresh Codex chat is required to
-load the updated cache. The `now` skill matches the active root using `list_projects`, or the calling
+translations. Install updates through the personal marketplace and open a
+fresh Codex chat to load them. The `now` skill matches the active root using
+`list_projects`, or the calling
 chat's `projectId` when `list_threads` confirms the same exact `cwd`; it falls
 back to projectless only when no exact association exists and verifies the new
 chat's root before renaming the old one.
@@ -132,23 +132,23 @@ chat-ID isolation tests, sub-agent exclusion tests, metadata rendering tests,
 null-transcript title lookup tests, milestone tests, and a real WinForms preview
 passed. The source and manually
 installed cache copies of `post_compact.ps1`, `post_compact.py`, and
-`show_checkpoint.ps1` have matching SHA256 hashes. The current worktree has
-uncommitted changes in the handoff, hooks, workflow reference, README, and
-preview asset; no commit or push was made for these changes.
+`show_checkpoint.ps1` have matching SHA256 hashes.
+The local 0.4.5 package was verified against its installed cache across all
+23 files before preparing 0.4.6.
 
 ## Worktree State
 
-The managed handoff itself is refreshed locally. The global hook cache was
-updated manually. No commit, push, publication, or marketplace edit was
-performed.
+This workspace is a source snapshot without Git metadata. The public
+`maneco2/ProjectCleanup` repository was compared against `main` at `39391e8`.
+Before publication, review the complete source delta in a verified checkout.
 
 ## Next Actions
 
 1. Start a fresh Codex chat so the updated global hook cache is loaded.
 2. Trigger the main chat and a sub-agent; confirm only main-chat events
    increment the current chat ID's counter.
-3. If the user explicitly requests publication, review the complete diff,
-   create one commit, push to the configured private remote, and verify it.
+3. Review the release diff against the public GitHub repository and wait for
+   explicit approval before committing or publishing.
 
 ## Risks And Guardrails
 

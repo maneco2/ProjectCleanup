@@ -15,11 +15,11 @@ from pathlib import Path
 
 def checkpoint_message(count: int, milestone: int) -> str | None:
     if milestone == 3:
-        return "ChatCleanup: 3 automatic compactions. Consider /chat-cleanup refresh."
+        return "ChatCleanup: 3 automatic compactions. Consider $chat-cleanup:refresh."
     if milestone == 5:
-        return "ChatCleanup: 5 automatic compactions. Run /chat-cleanup refresh."
+        return "ChatCleanup: 5 automatic compactions. Run $chat-cleanup:refresh."
     if milestone == 10:
-        return f"ChatCleanup: {count} automatic compactions. Run /chat-cleanup now."
+        return f"ChatCleanup: {count} automatic compactions. Run $chat-cleanup:now."
     return None
 
 

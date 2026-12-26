@@ -15,36 +15,35 @@ sources of project context.
 ## Commands
 
 ```text
-/chat-cleanup
-/chat-cleanup check
-/chat-cleanup preview
-/chat-cleanup status
-/chat-cleanup refresh
-/chat-cleanup now
+$chat-cleanup:guided
+$chat-cleanup:check
+$chat-cleanup:preview
+$chat-cleanup:status
+$chat-cleanup:refresh
+$chat-cleanup:now
 ```
 
-`/chat-cleanup` is the guided chooser. On Windows it may open the native
+`$chat-cleanup:guided` is the guided chooser. On Windows it may open the native
 `hooks/show_checkpoint.ps1` command window when the helper is available. The
 window is informational: its buttons copy commands only, and the user pastes
 and sends the selected command in the correct Codex chat.
 
-`/chat-cleanup check` diagnoses the current chat level without changing files.
-`/chat-cleanup preview` drafts the current handoff in chat only. `/chat-cleanup
-status` reports the active `AGENTS.md` presence, markers, size, age, and
+`$chat-cleanup:check` diagnoses the current chat level without changing files.
+`$chat-cleanup:preview` drafts the current handoff in chat only. `$chat-cleanup:status` reports the active `AGENTS.md` presence, markers, size, age, and
 freshness. These three commands never write files or create threads.
 
-`/chat-cleanup refresh` is the direct handoff action. It confirms the absolute
+`$chat-cleanup:refresh` is the direct handoff action. It confirms the absolute
 active root, reads the current project and `AGENTS.md`, generates a current
 managed block, validates it, and writes it directly to the root `AGENTS.md`.
 Only the text between the two ChatCleanup markers may change. If the file is
 missing, create it with the managed block.
 
-`/chat-cleanup now` runs the refresh behavior when the handoff is missing or
+`$chat-cleanup:now` runs the refresh behavior when the handoff is missing or
 stale, validates the result, prepares the next-thread `/init` prompt, and uses
 `create_thread` when that host capability is exposed. Capture the exact title
 of the calling chat first. Remove one trailing ` OLD` suffix (case-insensitive)
 to obtain the base title, preserving all other characters. Create the new chat
-with that title, model `gpt-6-luna`, and reasoning effort `max`. Call
+with that title, model `gpt-6.2-sol`, and reasoning effort `high`. Call
 `list_projects` and match the active root by normalized absolute path. If the
 list omits it, inspect the calling chat with `list_threads`; reuse its
 non-null `projectId` only when that entry's `cwd` resolves to the exact active

@@ -1,6 +1,6 @@
 {
   "name": "chat-cleanup",
-  "version": "0.4.0+codex.20260922163224",
+  "version": "0.4.6",
   "description": "Global Codex commands for checking, previewing, refreshing, and continuing a clean project handoff.",
   "author": {
     "name": "Odair Devalier",
@@ -36,12 +36,9 @@
     ],
     "websiteURL": "https://github.com/maneco2/ProjectCleanup",
     "defaultPrompt": [
-      "/chat-cleanup",
-      "/chat-cleanup check",
-      "/chat-cleanup preview",
-      "/chat-cleanup status",
-      "/chat-cleanup refresh",
-      "/chat-cleanup now"
+      "$chat-cleanup:guided",
+      "$chat-cleanup:refresh",
+      "$chat-cleanup:now"
     ],
     "brandColor": "#2F855A"
   }

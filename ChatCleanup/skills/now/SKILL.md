@@ -1,6 +1,6 @@
 ---
 name: now
-description: Refresh the handoff, create a same-titled GPT-6 Luna chat, and mark the previous chat OLD.
+description: Refresh the handoff, create a same-titled GPT-6.2 Sol chat at high reasoning, and mark the previous chat OLD.
 ---
 
 # ChatCleanup Now
@@ -13,7 +13,7 @@ Run these actions in order:
 1. Inspect the current project and its `AGENTS.md` using only the active root
    and current chat.
 2. If the managed ChatCleanup block is missing or stale, perform the same
-   direct refresh described by `/chat-cleanup refresh`. Update only the marked
+   direct refresh described by `$chat-cleanup:refresh`. Update only the marked
    block and preserve all content outside it.
 3. Validate the resulting `AGENTS.md` with the bundled validator when the file
    contains the managed block.
@@ -29,7 +29,7 @@ Run these actions in order:
 6. Prepare the new-thread init prompt from the resulting handoff. Include the
    active project root, `AGENTS.md`, the project boundary, and concise rules.
 7. If the host exposes `create_thread`, create a new chat using `baseTitle` as
-   its title, model `gpt-6-luna`, and reasoning effort `max`. Call
+   its title, `model: "gpt-6.2-sol"`, and `thinking: "high"`. Call
    `list_projects` and match the active root to a project by its normalized
    absolute path. If that list omits the root, inspect the calling chat with
    `list_threads`; reuse its non-null `projectId` only when that entry's `cwd`
@@ -37,8 +37,8 @@ Run these actions in order:
    root. Use the projectless target only when neither source confirms an exact
    project association; derive its directory name from the root and keep the
    absolute root in the init prompt. Do not use `fork_thread` as a fallback.
-   If the model choice is unavailable, stop instead of silently choosing
-   another model.
+   If the model or reasoning effort is unavailable, stop instead of silently
+   choosing another model or effort.
 8. Continue only after `create_thread` returns a fresh `threadId`. A pending
    `clientThreadId` is not a completed creation: leave the old title unchanged
    and report that creation is still pending. Verify the new chat with

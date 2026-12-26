@@ -393,19 +393,20 @@ function Add-ActionRow {
     $button.ForeColor = $textPrimary
     $button.FlatAppearance.BorderColor = if ($Primary) { $accent } else { $border }
     $commandToCopy = $Command
+    $copiedMessage = Get-FormattedText -Key 'copied' -Value $commandToCopy
     $statusToUpdate = $status
     $buttonToUpdate = $button
     $button.Add_Click({
         [System.Windows.Forms.Clipboard]::SetText($commandToCopy)
-        $statusToUpdate.Text = Get-FormattedText -Key 'copied' -Value $commandToCopy
+        $statusToUpdate.Text = $copiedMessage
         $buttonToUpdate.Text = 'OK'
     }.GetNewClosure())
     $actions.Controls.Add($button)
 }
 
-Add-ActionRow -Index 1 -Y 83 -Title (Get-Text -Key 'checkTitle') -Description (Get-Text -Key 'checkDescription') -ButtonText (Get-Text -Key 'copyCheck') -Command '/chat-cleanup check'
-Add-ActionRow -Index 2 -Y 166 -Title (Get-Text -Key 'refreshTitle') -Description (Get-Text -Key 'refreshDescription') -ButtonText (Get-Text -Key 'copyRefresh') -Command '/chat-cleanup refresh'
-Add-ActionRow -Index 3 -Y 249 -Title (Get-Text -Key 'nowTitle') -Description (Get-Text -Key 'nowDescription') -ButtonText (Get-Text -Key 'copyNow') -Command '/chat-cleanup now' -Primary $true
+Add-ActionRow -Index 1 -Y 83 -Title (Get-Text -Key 'checkTitle') -Description (Get-Text -Key 'checkDescription') -ButtonText (Get-Text -Key 'copyCheck') -Command '$chat-cleanup:check'
+Add-ActionRow -Index 2 -Y 166 -Title (Get-Text -Key 'refreshTitle') -Description (Get-Text -Key 'refreshDescription') -ButtonText (Get-Text -Key 'copyRefresh') -Command '$chat-cleanup:refresh'
+Add-ActionRow -Index 3 -Y 249 -Title (Get-Text -Key 'nowTitle') -Description (Get-Text -Key 'nowDescription') -ButtonText (Get-Text -Key 'copyNow') -Command '$chat-cleanup:now' -Primary $true
 
 $footerLine = New-Object System.Windows.Forms.Panel
 $footerLine.BackColor = $border
@@ -440,22 +441,23 @@ function Add-CommandRow {
     $copyButton.ForeColor = $textPrimary
     $copyButton.FlatAppearance.BorderColor = $border
     $commandToCopy = $Command
+    $copiedMessage = Get-FormattedText -Key 'copied' -Value $commandToCopy
     $statusToUpdate = $commandsStatus
     $buttonToUpdate = $copyButton
     $copyButton.Add_Click({
         [System.Windows.Forms.Clipboard]::SetText($commandToCopy)
-        $statusToUpdate.Text = Get-FormattedText -Key 'copied' -Value $commandToCopy
+        $statusToUpdate.Text = $copiedMessage
         $buttonToUpdate.Text = 'OK'
     }.GetNewClosure())
     $commandsPage.Controls.Add($copyButton)
 }
 
-Add-CommandRow -Y 82 -Command '/chat-cleanup' -Description (Get-Text -Key 'guidedCommand')
-Add-CommandRow -Y 134 -Command '/chat-cleanup check' -Description (Get-Text -Key 'checkCommand')
-Add-CommandRow -Y 186 -Command '/chat-cleanup preview' -Description (Get-Text -Key 'previewCommand')
-Add-CommandRow -Y 238 -Command '/chat-cleanup status' -Description (Get-Text -Key 'statusCommand')
-Add-CommandRow -Y 290 -Command '/chat-cleanup refresh' -Description (Get-Text -Key 'refreshCommand')
-Add-CommandRow -Y 342 -Command '/chat-cleanup now' -Description (Get-Text -Key 'nowCommand')
+Add-CommandRow -Y 82 -Command '$chat-cleanup:guided' -Description (Get-Text -Key 'guidedCommand')
+Add-CommandRow -Y 134 -Command '$chat-cleanup:check' -Description (Get-Text -Key 'checkCommand')
+Add-CommandRow -Y 186 -Command '$chat-cleanup:preview' -Description (Get-Text -Key 'previewCommand')
+Add-CommandRow -Y 238 -Command '$chat-cleanup:status' -Description (Get-Text -Key 'statusCommand')
+Add-CommandRow -Y 290 -Command '$chat-cleanup:refresh' -Description (Get-Text -Key 'refreshCommand')
+Add-CommandRow -Y 342 -Command '$chat-cleanup:now' -Description (Get-Text -Key 'nowCommand')
 
 $setTabColors = {
     param([bool]$CommandsSelected)
@@ -474,7 +476,7 @@ $setTabColors = {
 }.GetNewClosure()
 $actionsTab.Add_Click({ & $setTabColors $false }.GetNewClosure())
 $commandsTab.Add_Click({ & $setTabColors $true }.GetNewClosure())
-& $setTabColors $false
+& $setTabColors ([bool]$Guided)
 
 $layoutUi = {
     $bodyWidth = [Math]::Max(0, $body.ClientSize.Width)
